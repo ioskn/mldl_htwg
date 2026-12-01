@@ -1,6 +1,6 @@
 # mldl_htwg
 
-Code accompanying the Machine and Deep Learning Lectures. Last updated: Winter Semester 2025/2026.
+Code accompanying the Machine and Deep Learning Lectures. Last updated: Winter Semester 2026/2027.
 
 # Setup for Deep Learning
 
@@ -11,7 +11,34 @@ This repository uses:
 -   **uv** as the package/environment manager (a much faster, modern
     alternative to plain `pip`) 🚀🚀🚀
 
-To test the 
+------------------------------------------------------------------------
+
+## 0. Quick start (optional): the course environment `htwg_dl_26`
+
+You do **not** have to use this environment. If you already have a working
+Python setup, or if you work in Google Colab, you can keep it. But if you
+want an environment in which all notebooks of the deep learning part were
+tested, you can create it from the file [requirements.txt](requirements.txt).
+
+First install `uv` (see <https://docs.astral.sh/uv/getting-started/installation/>).
+Then, in the root folder of this repository:
+
+``` bash
+uv venv htwg_dl_26 --python 3.12
+source htwg_dl_26/bin/activate          # Windows: htwg_dl_26\Scripts\activate
+uv pip install -r requirements.txt
+```
+
+To use the environment in Jupyter or VS Code, register it as a kernel:
+
+``` bash
+python -m ipykernel install --user --name htwg_dl_26 --display-name htwg_dl_26
+```
+
+Then select the kernel `htwg_dl_26` in your notebook. To check your setup,
+run [dl_env_tester.ipynb](dl_env_tester.ipynb).
+
+The sections below show how to build a similar environment step by step.
 
 ------------------------------------------------------------------------
 
@@ -19,16 +46,16 @@ To test the
 
 ### 1.1 Create a virtual environment
 
-We call it `htwg_dl_25` and use `uv` to create it right inside the repository:
+We call it `htwg_dl_26` and use `uv` to create it right inside the repository:
 
 ``` bash
-uv venv htwg_dl_25
+uv venv htwg_dl_26 --python 3.12
 ```
 
 ### 1.2 Activate it
 
 ``` bash
-source htwg_dl_25/bin/activate
+source htwg_dl_26/bin/activate
 ```
 
 ### 1.3 Install scientific + Jupyter stack
@@ -53,7 +80,7 @@ You select the backend in your code **before** importing Keras via:
 
 ``` python
 import os
-os.environ["KERAS_BACKEND"] = "torch"  # or "jax"
+os.environ["KERAS_BACKEND"] = "jax"  # or "torch"
 import keras
 ```
 
@@ -72,11 +99,14 @@ PyTorch website.
 
 #### JAX (CPU-only, generic)
 
-For non-Apple-Silicon platforms (or Intel Macs):
-
 ``` bash
-uv pip install jax jaxlib
+uv pip install jax
 ```
+
+This works on all platforms, also on Apple Silicon (JAX then runs on the CPU,
+which is fast enough for our notebooks). Do not install `jax-metal`.
+For small networks, Keras with the JAX backend is much faster than with
+the PyTorch backend.
 
 For CUDA-enabled JAX on Linux, follow the official JAX installation
 guide.

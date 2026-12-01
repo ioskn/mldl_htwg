@@ -1,0 +1,25 @@
+# Environment for the deep learning part (WS 2026/27), tested with Python 3.12
+# Install:  uv venv htwg_dl_26 --python 3.12 && uv pip install -r requirements.txt
+# The versions are the tested ones (lower bounds).
+
+# Data science stack
+numpy>=2.5
+scipy>=1.16
+pandas>=3.1
+matplotlib>=3.11
+seaborn>=0.13
+scikit-learn>=1.9
+tqdm>=4.67
+h5py>=3.16
+
+# Jupyter
+jupyterlab>=4.6
+ipykernel>=7.4
+
+# Deep learning: Keras 3 with JAX or PyTorch as backend
+keras>=3.15
+jax>=0.12
+torch>=2.15
+torchvision>=0.29
+torchaudio>=2.11
+transformers>=5.24
